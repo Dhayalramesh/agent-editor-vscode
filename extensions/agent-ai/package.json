@@ -1,47 +1,54 @@
 {
-	"name": "agent-ai",
-	"displayName": "Agent AI",
-	"description": "Local mock language model provider for Agent Editor development.",
-	"version": "0.1.0",
-	"publisher": "vscode",
-	"license": "MIT",
-	"engines": {
-		"vscode": "^1.90.0"
-	},
-	"categories": [
-		"Other"
-	],
-	"activationEvents": [
-		"onStartupFinished"
-	],
-	"main": "./out/extension",
-	"contributes": {
-		"languageModelChatProviders": [
-			{
-				"vendor": "agent-ai",
-				"displayName": "Agent AI (Mock)"
-			}
-		],
-		"configuration": {
-			"title": "Agent AI",
-			"properties": {
-				"agentAi.mockDelayMs": {
-					"type": "number",
-					"default": 200,
-					"description": "Simulated streaming delay per chunk (mock provider)."
-				}
-			}
-		}
-	},
-	"scripts": {
-		"compile": "gulp compile-extension:agent-ai",
-		"watch": "gulp watch-extension:agent-ai"
-	},
-	"devDependencies": {
-		"@types/node": "24.x"
-	},
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/microsoft/vscode.git"
-	}
+  "name": "agent-editor-ai",
+  "displayName": "Agent Editor AI",
+  "description": "Local Ollama-powered AI for Agent Editor",
+  "version": "0.2.0",
+  "publisher": "dhayalramesh",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["AI", "Machine Learning"],
+  "keywords": ["ai", "ollama", "code-assistant", "local-ai"],
+  "activationEvents": ["*", "onStartupFinished"],
+  "main": "./out/extension",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "agent-ai",
+        "displayName": "Agent Editor AI (Ollama)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "agentIndex.rebuild",
+        "title": "Rebuild AI Workspace Index",
+        "category": "Agent Editor"
+      }
+    ],
+    "configuration": {
+      "title": "Agent Editor AI",
+      "properties": {
+        "agentAi.ollamaUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama API URL"
+        },
+        "agentAi.ollamaModel": {
+          "type": "string",
+          "default": "qwen2.5-coder:1.5b",
+          "description": "Ollama model name (run 'ollama list' to see available)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.0.0"
+  }
 }
