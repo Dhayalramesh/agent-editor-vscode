@@ -3,13 +3,13 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { CancellationToken } from '../../../../../base/common/cancellation.js';
-import { Codicon } from '../../../../../base/common/codicons.js';
-import { ThemeIcon } from '../../../../../base/common/themables.js';
-import { localize } from '../../../../../nls.js';
-import { IAgentIndexService } from '../../agentIndex/common/agentIndex.js';
-import { createToolSimpleTextResult } from '../../chat/common/tools/builtinTools/toolHelpers.js';
-import { CountTokensCallback, IPreparedToolInvocation, IToolData, IToolImpl, IToolInvocation, IToolInvocationPreparationContext, IToolResult, ToolDataSource, ToolProgress } from '../../chat/common/tools/languageModelToolsService.js';
+import { CancellationToken } from 'vs/base/common/cancellation';
+import { Codicon } from 'vs/base/common/codicons';
+import { ThemeIcon } from 'vs/base/common/themables';
+import { localize } from 'vs/nls';
+import { IAgentIndexService } from 'vs/workbench/contrib/agentIndex/common/agentIndex';
+import { createToolSimpleTextResult } from 'vs/workbench/contrib/chat/common/tools/builtinTools/toolHelpers';
+import { CountTokensCallback, IPreparedToolInvocation, IToolData, IToolImpl, IToolInvocation, IToolInvocationPreparationContext, IToolResult, ToolDataSource, ToolProgress } from 'vs/workbench/contrib/chat/common/tools/languageModelToolsService';
 
 export const CodebaseSearchToolId = 'agent_codebase_search';
 

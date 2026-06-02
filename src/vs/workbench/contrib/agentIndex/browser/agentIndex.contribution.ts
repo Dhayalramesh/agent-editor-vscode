@@ -3,16 +3,16 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { localize, localize2 } from '../../../../../nls.js';
-import { Action2, registerAction2 } from '../../../../../platform/actions/common/actions.js';
-import { ServicesAccessor } from '../../../../../platform/instantiation/common/instantiation.js';
-import { registerSingleton, InstantiationType } from '../../../../../platform/instantiation/common/extensions.js';
-import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { IAgentIndexService } from '../common/agentIndex.js';
-import { AgentIndexService } from '../node/agentIndexService.js';
-import { IStatusbarService, StatusbarAlignment } from '../../../services/statusbar/browser/statusbar.js';
-import { Disposable, DisposableStore } from '../../../../../base/common/lifecycle.js';
-import { IWorkspaceContextService } from '../../../../../platform/workspace/common/workspace.js';
+import { Disposable, DisposableStore } from 'vs/base/common/lifecycle';
+import { localize, localize2 } from 'vs/nls';
+import { Action2, registerAction2 } from 'vs/platform/actions/common/actions';
+import { registerSingleton, InstantiationType } from 'vs/platform/instantiation/common/extensions';
+import { ServicesAccessor } from 'vs/platform/instantiation/common/instantiation';
+import { IWorkspaceContextService } from 'vs/platform/workspace/common/workspace';
+import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from 'vs/workbench/common/contributions';
+import { IStatusbarService, StatusbarAlignment } from 'vs/workbench/services/statusbar/browser/statusbar';
+import { IAgentIndexService } from 'vs/workbench/contrib/agentIndex/common/agentIndex';
+import { AgentIndexService } from 'vs/workbench/contrib/agentIndex/common/agentIndexService';
 
 registerSingleton(IAgentIndexService, AgentIndexService, InstantiationType.Delayed);
 

@@ -239,6 +239,14 @@
 			"project": "vscode-workbench"
 		},
 		{
+			"name": "vs/workbench/contrib/agentIndex",
+			"project": "vscode-workbench"
+		},
+		{
+			"name": "vs/workbench/contrib/agentChat",
+			"project": "vscode-workbench"
+		},
+		{
 			"name": "vs/workbench/contrib/terminal",
 			"project": "vscode-workbench"
 		},

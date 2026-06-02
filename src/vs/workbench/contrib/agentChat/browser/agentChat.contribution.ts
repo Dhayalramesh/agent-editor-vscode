@@ -3,11 +3,11 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Disposable } from '../../../../../base/common/lifecycle.js';
-import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
-import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../../common/contributions.js';
-import { ILanguageModelToolsService } from '../../chat/common/tools/languageModelToolsService.js';
-import { CodebaseSearchTool } from '../common/codebaseSearchTool.js';
+import { Disposable } from 'vs/base/common/lifecycle';
+import { IInstantiationService } from 'vs/platform/instantiation/common/instantiation';
+import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from 'vs/workbench/common/contributions';
+import { ILanguageModelToolsService } from 'vs/workbench/contrib/chat/common/tools/languageModelToolsService';
+import { CodebaseSearchTool } from 'vs/workbench/contrib/agentChat/common/codebaseSearchTool';
 
 export class AgentChatToolsContribution extends Disposable implements IWorkbenchContribution {
 

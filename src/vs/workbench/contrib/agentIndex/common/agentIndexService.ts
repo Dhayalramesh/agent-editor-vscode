@@ -3,14 +3,14 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { Emitter, Event } from '../../../../../base/common/event.js';
-import { Disposable } from '../../../../../base/common/lifecycle.js';
-import { URI } from '../../../../../base/common/uri.js';
-import { IFileService } from '../../../../../platform/files/common/files.js';
-import { IWorkspaceContextService } from '../../../../../platform/workspace/common/workspace.js';
-import { IAgentIndexChunk, IAgentIndexSearchResult, IAgentIndexService, IAgentIndexStatus } from '../common/agentIndex.js';
-import { chunkFileContent, shouldIndexUri } from '../common/chunker.js';
-import { cosineSimilarity, mockEmbed } from '../common/embeddings.js';
+import { Emitter, Event } from 'vs/base/common/event';
+import { Disposable } from 'vs/base/common/lifecycle';
+import { URI } from 'vs/base/common/uri';
+import { IFileService } from 'vs/platform/files/common/files';
+import { IWorkspaceContextService } from 'vs/platform/workspace/common/workspace';
+import { IAgentIndexChunk, IAgentIndexSearchResult, IAgentIndexService, IAgentIndexStatus } from 'vs/workbench/contrib/agentIndex/common/agentIndex';
+import { chunkFileContent, shouldIndexUri } from 'vs/workbench/contrib/agentIndex/common/chunker';
+import { cosineSimilarity, mockEmbed } from 'vs/workbench/contrib/agentIndex/common/embeddings';
 
 interface IndexedChunk {
 	readonly chunk: IAgentIndexChunk;
@@ -74,7 +74,7 @@ export class AgentIndexService extends Disposable implements IAgentIndexService 
 						}
 						fileCount++;
 					} catch {
-						// skip unreadable files
+						// ignore unreadable files
 					}
 				});
 			}
@@ -126,3 +126,4 @@ export class AgentIndexService extends Disposable implements IAgentIndexService 
 		this._onDidChangeStatus.fire();
 	}
 }
+
