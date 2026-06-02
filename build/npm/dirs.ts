@@ -18,6 +18,7 @@ export const dirs = [
 	'extensions/copilot',
 	'extensions/css-language-features',
 	'extensions/css-language-features/server',
+	'extensions/agent-ai',
 	'extensions/debug-auto-launch',
 	'extensions/debug-server-ready',
 	'extensions/emmet',
